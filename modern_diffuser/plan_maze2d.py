@@ -89,7 +89,8 @@ env = load_environment(DATASET_NAME)
 epoch = 80000
 trainer.load(epoch)
 
-policy = Policy(diffusion, dataset.normalizer)
+# ema model is more stable trained.
+policy = Policy(trainer.ema_model, dataset.normalizer)
 
 # ---------------------------------- main loop ----------------------------------#
 """
